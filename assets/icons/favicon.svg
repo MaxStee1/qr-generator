@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#08A5F5"/>
+    <stop offset="1" stop-color="#064BFA"/>
+  </linearGradient>
+</defs>
+<!-- Four scan-frame corners -->
+<g fill="none" stroke="url(#blue)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M150 72H112a40 40 0 0 0-40 40v38"/>
+  <path d="M362 72h38a40 40 0 0 1 40 40v38"/>
+  <path d="M72 362v38a40 40 0 0 0 40 40h38"/>
+  <path d="M440 362v38a40 40 0 0 1-40 40h-38"/>
+</g>
+<!-- QR finder patterns -->
+<g fill="#101820">
+  <rect x="132" y="132" width="112" height="112" rx="20"/>
+  <rect x="156" y="156" width="64" height="64" rx="10" fill="none" stroke="#101820" stroke-width="17"/>
+  <rect x="268" y="132" width="112" height="112" rx="20"/>
+  <rect x="292" y="156" width="64" height="64" rx="10" fill="none" stroke="#101820" stroke-width="17"/>
+  <rect x="132" y="268" width="112" height="112" rx="20"/>
+  <rect x="156" y="292" width="64" height="64" rx="10" fill="none" stroke="#101820" stroke-width="17"/>
+  <!-- Data modules -->
+  <rect x="264" y="264" width="32" height="32" rx="4"/>
+  <rect x="312" y="264" width="32" height="32" rx="4"/>
+  <rect x="360" y="264" width="20" height="32" rx="4"/>
+  <rect x="264" y="312" width="32" height="32" rx="4"/>
+  <rect x="312" y="360" width="32" height="20" rx="4"/>
+  <rect x="360" y="312" width="20" height="32" rx="4"/>
+  <rect x="264" y="360" width="32" height="20" rx="4"/>
+</g>
+<!-- Generate/add badge -->
+<circle cx="370" cy="370" r="68" fill="url(#blue)"/>
+<path d="M370 338v64M338 370h64" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+</svg>
