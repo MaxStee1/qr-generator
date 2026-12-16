@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador QR</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-b" aria-hidden="true"></div>
+
+    <main class="app">
+      <section class="card">
+        <header class="card-header">
+          <p class="eyebrow">Herramienta rápida</p>
+          <h1>Generador de QR</h1>
+          <p class="subtitle">
+            Pega tu enlace, genera el código y descárgalo en PNG.
+          </p>
+        </header>
+
+        <form id="qrForm" class="qr-form" novalidate>
+          <label for="urlInput">Enlace</label>
+          <div class="input-row">
+            <input
+              id="urlInput"
+              name="url"
+              type="url"
+              inputmode="url"
+              placeholder="https://tu-sitio.com"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="generateBtn">Generar QR</button>
+          </div>
+          <p id="errorText" class="error" role="alert" aria-live="polite"></p>
+        </form>
+
+        <section class="result" id="resultSection" aria-live="polite">
+          <div class="qr-frame" id="qrContainer">
+            <p class="placeholder" id="placeholderText">
+              Tu código QR aparecerá aquí
+            </p>
+            <canvas id="qrCanvas"></canvas>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="downloadBtn" disabled>Descargar PNG</button>
+            <button type="button" id="clearBtn">Limpiar</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"
+      integrity="sha384-Dr98ddmUw2QkdCarNQ+OL7xLty7cSxgR0T7v1tq4UErS/qLV0132sBYTolRAFuOV"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
