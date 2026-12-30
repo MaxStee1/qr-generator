@@ -69,7 +69,7 @@ form.addEventListener("submit", (event) => {
   }
 
   if (!isValidHttpUrl(normalized)) {
-    showError("El enlace no es valido. Usa un URL de tipo http o https.");
+    showError("El enlace no es válido. Usa una URL de tipo http o https.");
     return;
   }
 
