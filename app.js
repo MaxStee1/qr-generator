@@ -8,6 +8,12 @@ const clearBtn = document.getElementById("clearBtn");
 
 let qr;
 
+// QRious 4.x no lanza error cuando el texto no cabe en el QR: lo recorta en
+// silencio (su generador incluye un "FIXME: Ensure that it fits instead of
+// being truncated"). Con el nivel de corrección "H" y la versión 40, la
+// capacidad máxima en modo byte es de 1273 caracteres (bytes en URLs ASCII).
+const QR_MAX_LENGTH = 1273;
+
 function normalizeUrl(rawValue) {
   const trimmed = rawValue.trim();
   if (!trimmed) {
@@ -49,6 +55,12 @@ function ensureQR() {
   }
 }
 
+function resetResultView() {
+  placeholderText.style.display = "block";
+  qrCanvas.style.display = "none";
+  downloadBtn.disabled = true;
+}
+
 function generateQr(link) {
   ensureQR();
   qr.set({ value: link });
@@ -73,7 +85,33 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  generateQr(normalized);
+  // QRious recorta el contenido que supera esta capacidad; se avisa antes para
+  // no descargar un QR con una URL incompleta.
+  if (normalized.length > QR_MAX_LENGTH) {
+    showError(
+      "El enlace es demasiado largo para generar un código QR completo. Acórtalo e inténtalo de nuevo."
+    );
+    return;
+  }
+
+  try {
+    generateQr(normalized);
+  } catch {
+    // Red de seguridad ante fallos inesperados de la librería o del canvas.
+    // Se descarta la instancia para reintentar después desde un estado limpio.
+    qr = null;
+    resetResultView();
+
+    if (typeof QRious === "undefined") {
+      showError(
+        "No se pudo cargar la librería del código QR. Comprueba tu conexión a Internet y recarga la página."
+      );
+    } else {
+      showError(
+        "No se pudo generar el código QR. Inténtalo de nuevo con otro enlace."
+      );
+    }
+  }
 });
 
 downloadBtn.addEventListener("click", () => {
@@ -90,7 +128,5 @@ downloadBtn.addEventListener("click", () => {
 clearBtn.addEventListener("click", () => {
   input.value = "";
   clearError();
-  placeholderText.style.display = "block";
-  qrCanvas.style.display = "none";
-  downloadBtn.disabled = true;
+  resetResultView();
 });
